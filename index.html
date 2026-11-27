@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Kedai Kopi Pelopor — Old Time Coffee, Surabaya</title>
+    <meta name="description" content="Kedai Kopi Pelopor — old time coffee di Jl. Tunjungan No.100, Surabaya. Kopi klasik, live music, dan ngopi malam. Buka setiap hari 16.00–03.00." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --cream: #f7f0e3;
+        --cream-soft: #efe4d0;
+        --espresso: #2b1a10;
+        --espresso-soft: #4a3423;
+        --copper: #b26a2e;
+        --copper-deep: #96541f;
+        --ink: #33231a;
+        --muted: #6d5942;
+        --line: rgba(43, 26, 16, 0.14);
+        --card: #fdfaf3;
+        --shadow: 0 24px 48px -24px rgba(43, 26, 16, 0.4);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --cream: #1d120b;
+          --cream-soft: #271a10;
+          --espresso: #f3e8d5;
+          --espresso-soft: #d9c6a8;
+          --copper: #d18a45;
+          --copper-deep: #e09a55;
+          --ink: #efe3cd;
+          --muted: #b8a586;
+          --line: rgba(243, 232, 213, 0.16);
+          --card: #251810;
+          --shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 {
+        font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+        color: var(--espresso);
+        margin: 0;
+        line-height: 1.12;
+      }
+      a { color: inherit; }
+      img, video { max-width: 100%; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+      /* ---------- Top nav ---------- */
+      .topnav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: color-mix(in srgb, var(--cream) 88%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topnav-in {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        min-height: 60px;
+      }
+      .topnav .brand {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 700;
+        font-size: 1.15rem;
+        color: var(--espresso);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .topnav .brand em { color: var(--copper); font-weight: 600; }
+      .topnav nav { display: flex; gap: 22px; margin-left: auto; align-items: center; }
+      .topnav nav a {
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.98rem;
+        color: var(--espresso-soft);
+      }
+      .topnav nav a:hover, .topnav nav a:focus-visible { color: var(--copper-deep); }
+      .topnav .nav-wa {
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: var(--copper);
+        color: #fff8ee !important;
+        font-size: 0.95rem;
+      }
+      .topnav .nav-wa:hover, .topnav .nav-wa:focus-visible { background: var(--copper-deep); }
+
+      /* ---------- Hero (Pure Zero) ---------- */
+      .hero {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: clamp(32px, 6vw, 80px);
+        align-items: center;
+        padding: clamp(44px, 8vh, 88px) 0 clamp(56px, 10vh, 110px);
+      }
+      .hero-copy { animation: rise 0.9s ease both; }
+      .hero-tag {
+        font-family: "Playfair Display", Georgia, serif;
+        font-style: italic;
+        font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+        color: var(--copper);
+        margin: 0 0 14px;
+        letter-spacing: 0.01em;
+      }
+      .hero h1 {
+        font-size: clamp(3rem, 8.5vw, 5.6rem);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .hero-sub {
+        margin: 22px 0 0;
+        font-size: clamp(1.05rem, 2vw, 1.25rem);
+        color: var(--muted);
+        max-width: 36ch;
+      }
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 28px;
+        margin: 30px 0 36px;
+        font-size: 0.98rem;
+        color: var(--espresso-soft);
+      }
+      .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+      .hero-meta svg { flex: none; color: var(--copper); }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+      .hero-photo { animation: rise 0.9s ease 0.15s both; margin: 0; }
+      .hero-photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        border-radius: 6px;
+        box-shadow: var(--shadow);
+      }
+      .hero-photo figcaption {
+        margin-top: 14px;
+        font-size: 0.9rem;
+        color: var(--muted);
+        text-align: right;
+        font-style: italic;
+        font-family: "Playfair Display", Georgia, serif;
+      }
+
+      /* ---------- Buttons ---------- */
+      .btn-wa {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 56px;
+        padding: 14px 32px;
+        background: var(--copper);
+        color: #fff8ee;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-decoration: none;
+        border-radius: 999px;
+        transition: background 0.25s ease, transform 0.25s ease;
+      }
+      .btn-wa:hover, .btn-wa:focus-visible { background: var(--copper-deep); transform: translateY(-2px); }
+      .btn-wa svg { flex: none; }
+      .btn-tiktok {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 56px;
+        padding: 14px 28px;
+        border: 1.5px solid var(--espresso-soft);
+        color: var(--espresso);
+        font-weight: 700;
+        font-size: 1.05rem;
+        text-decoration: none;
+        border-radius: 999px;
+        transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      }
+      .btn-tiktok:hover, .btn-tiktok:focus-visible { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+      .btn-ask {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 22px;
+        border: 1.5px solid var(--copper);
+        color: var(--copper-deep);
+        font-weight: 600;
+        font-size: 0.98rem;
+        text-decoration: none;
+        border-radius: 999px;
+        transition: background 0.25s ease, color 0.25s ease;
+      }
+      .btn-ask:hover, .btn-ask:focus-visible { background: var(--copper); color: #fff8ee; }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: clamp(56px, 9vh, 100px) 0; border-top: 1px solid var(--line); }
+      .sec-head { max-width: 620px; margin-bottom: 44px; }
+      .sec-head .over {
+        font-family: "Playfair Display", Georgia, serif;
+        font-style: italic;
+        color: var(--copper);
+        font-size: 1.1rem;
+        margin: 0 0 8px;
+      }
+      .sec-head h2 { font-size: clamp(2rem, 4.5vw, 2.9rem); font-weight: 600; }
+      .sec-head p { margin: 14px 0 0; color: var(--muted); }
+
+      /* ---------- Menu ---------- */
+      .menu-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .menu-item {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 30px 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .menu-item .num {
+        font-family: "Playfair Display", Georgia, serif;
+        font-style: italic;
+        color: var(--copper);
+        font-size: 1.05rem;
+      }
+      .menu-item h3 { font-size: 1.45rem; font-weight: 600; }
+      .menu-item p { margin: 0; color: var(--muted); flex: 1; }
+      .menu-item .btn-ask { align-self: flex-start; margin-top: 8px; }
+
+      /* ---------- Gallery — geser horizontal ---------- */
+      .gallery-shell { position: relative; }
+      .gallery {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        padding: 6px 2px 16px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--copper) transparent;
+      }
+      .gallery::-webkit-scrollbar { height: 6px; }
+      .gallery::-webkit-scrollbar-track { background: transparent; }
+      .gallery::-webkit-scrollbar-thumb { background: var(--copper); border-radius: 999px; }
+      .gallery figure {
+        flex: 0 0 min(84vw, 350px);
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        margin: 0;
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--card);
+        border: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 16px 32px -20px rgba(43, 26, 16, 0.35);
+      }
+      @media (min-width: 900px) {
+        .gallery figure { flex-basis: 360px; }
+      }
+      .gallery img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        object-position: center;
+        background: var(--cream-soft);
+      }
+      .gallery figcaption {
+        padding: 16px 18px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .gallery figcaption strong {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.08rem;
+        font-weight: 600;
+        color: var(--espresso);
+        line-height: 1.25;
+      }
+      .gallery figcaption span {
+        font-size: 0.94rem;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .gallery figcaption .gal-meta {
+        margin-top: 6px;
+        font-size: 0.78rem;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--copper-deep);
+      }
+      .gallery-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 6px;
+        flex-wrap: wrap;
+      }
+      .gallery-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.92rem;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .gallery-hint svg { color: var(--copper); flex: none; }
+      .gallery-btns { display: inline-flex; gap: 10px; margin-left: auto; }
+      .gal-btn {
+        width: 48px;
+        height: 48px;
+        border-radius: 999px;
+        border: 1.5px solid var(--line);
+        background: var(--card);
+        color: var(--espresso);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      }
+      .gal-btn:hover, .gal-btn:focus-visible { background: var(--copper); border-color: var(--copper); color: #fff8ee; transform: translateY(-1px); }
+      .gal-btn:active { transform: translateY(0); }
+      .gal-btn svg { pointer-events: none; }
+
+      /* ---------- Videos ---------- */
+      .video-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      .video-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .video-card video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 9 / 14;
+        object-fit: cover;
+        background: #120a05;
+      }
+      .video-card .v-body { padding: 18px 20px 20px; }
+      .video-card h3 { font-size: 1.25rem; font-weight: 600; }
+      .video-card p { margin: 6px 0 0; color: var(--muted); font-size: 0.97rem; }
+      .video-note { margin: 26px 0 0; color: var(--muted); font-size: 0.97rem; }
+      .video-note a { color: var(--copper-deep); font-weight: 600; }
+
+      /* ---------- TikTok band ---------- */
+      .tiktok-band {
+        background: var(--espresso);
+        color: var(--cream);
+        border-radius: 14px;
+        padding: clamp(34px, 5vw, 54px);
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 36px;
+        align-items: center;
+      }
+      @media (prefers-color-scheme: dark) {
+        .tiktok-band { background: var(--cream-soft); color: #efe3cd; }
+        .tiktok-band h2 { color: #f3e8d5; }
+        .tiktok-band p { color: #d9c6a8; }
+        .tiktok-stats .stat b { color: #f3e8d5; }
+        .tiktok-stats .stat span, .tiktok-handle { color: #b8a586; }
+      }
+      .tiktok-band h2 { color: var(--cream); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 600; }
+      .tiktok-band .over {
+        font-family: "Playfair Display", Georgia, serif;
+        font-style: italic;
+        color: var(--copper);
+        font-size: 1.1rem;
+        margin: 0 0 8px;
+      }
+      .tiktok-band p { color: var(--espresso-soft); margin: 12px 0 0; max-width: 44ch; }
+      @media (prefers-color-scheme: light) {
+        .tiktok-band p { color: #d9c6a8; }
+      }
+      .tiktok-stats { display: flex; gap: 40px; margin-top: 26px; flex-wrap: wrap; }
+      .tiktok-stats .stat b {
+        display: block;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: var(--cream);
+        line-height: 1.1;
+      }
+      .tiktok-stats .stat span { font-size: 0.92rem; color: var(--muted); }
+      @media (prefers-color-scheme: light) {
+        .tiktok-stats .stat span { color: #b8a586; }
+      }
+      .btn-tiktok-light {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 58px;
+        padding: 15px 34px;
+        background: var(--copper);
+        color: #fff8ee;
+        font-weight: 700;
+        font-size: 1.08rem;
+        text-decoration: none;
+        border-radius: 999px;
+        transition: background 0.25s ease, transform 0.25s ease;
+      }
+      .btn-tiktok-light:hover, .btn-tiktok-light:focus-visible { background: var(--copper-deep); transform: translateY(-2px); }
+      .tiktok-handle { margin-top: 14px; font-size: 0.98rem; color: var(--muted); }
+      @media (prefers-color-scheme: light) {
+        .tiktok-handle { color: #b8a586; }
+      }
+
+      /* ---------- Visit ---------- */
+      .visit { text-align: center; }
+      .visit h2 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 600; }
+      .visit .lead { color: var(--muted); margin: 16px auto 0; max-width: 46ch; }
+      .visit-facts {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px 56px;
+        margin: 40px 0 44px;
+        text-align: left;
+      }
+      .fact { display: flex; gap: 14px; align-items: flex-start; }
+      .fact svg { color: var(--copper); flex: none; margin-top: 4px; }
+      .fact .label { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+      .fact .value { font-size: 1.15rem; font-weight: 600; color: var(--espresso); }
+      .fact .value small { display: block; font-weight: 400; color: var(--muted); font-size: 0.95rem; }
+      .btn-wa.big { min-height: 64px; padding: 18px 44px; font-size: 1.2rem; }
+      .wa-number { margin-top: 16px; color: var(--muted); font-size: 0.98rem; }
+      .wa-number a { color: var(--copper-deep); font-weight: 600; text-decoration: none; }
+      .wa-number a:hover { text-decoration: underline; }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 26px 0 34px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+      footer .brand { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: var(--espresso-soft); }
+      footer .foot-links { display: inline-flex; gap: 18px; }
+      footer .foot-links a { text-decoration: none; font-weight: 600; color: var(--espresso-soft); display: inline-flex; align-items: center; gap: 6px; }
+      footer .foot-links a:hover { color: var(--copper-deep); }
+
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .hero-copy, .hero-photo { animation: none; }
+        .btn-wa, .btn-ask, .btn-tiktok, .btn-tiktok-light, .gal-btn { transition: none; }
+        .gallery { scroll-behavior: auto; }
+      }
+      @media (max-width: 900px) {
+        .video-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+        .tiktok-band { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 820px) {
+        .hero { grid-template-columns: 1fr; padding-top: 36px; }
+        .hero-photo img { aspect-ratio: 4 / 3; }
+        .hero-photo figcaption { text-align: left; }
+        .menu-list { grid-template-columns: 1fr; }
+        .gallery { gap: 16px; padding-bottom: 12px; margin-right: -24px; padding-right: 24px; }
+        .gallery figure { flex-basis: min(78vw, 320px); }
+        .gallery-nav { margin-right: 0; }
+        .btn-wa, .btn-tiktok { width: 100%; }
+        .visit-facts { justify-content: flex-start; }
+        footer { flex-direction: column; align-items: flex-start; }
+        .topnav nav a:not(.nav-wa) { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topnav">
+      <div class="wrap topnav-in">
+        <a class="brand" href="#atas">Kedai Kopi <em>Pelopor</em></a>
+        <nav aria-label="Navigasi halaman">
+          <a href="#menu">Menu</a>
+          <a href="#galeri">Galeri</a>
+          <a href="#video">Video</a>
+          <a href="#kunjungi">Kunjungi Kami</a>
+          <a class="nav-wa" href="https://wa.me/62818620666" target="_blank" rel="noopener">WhatsApp</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap" id="atas">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="hero-tag">Old time coffee</p>
+          <h1>Kedai Kopi<br />Pelopor</h1>
+          <p class="hero-sub">Kopi klasik dengan cita rasa tempo dulu, diseduh hangat di jantung Tunjungan, Surabaya — ditemani live music sampai dini hari.</p>
+          <div class="hero-meta">
+            <span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Jl. Tunjungan No.100, Surabaya
+            </span>
+            <span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              Buka 16.00–03.00 · Setiap hari
+            </span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn-wa" href="https://wa.me/62818620666" target="_blank" rel="noopener">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+              Chat WhatsApp
+            </a>
+            <a class="btn-tiktok" href="https://www.tiktok.com/@kedaikopipelopor" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              TikTok Kami
+            </a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/kopi-hero.jpg" alt="Secangkir kopi hitam klasik di atas meja kayu dengan suasana kedai yang hangat" width="600" height="900" />
+          <figcaption>Seduhan klasik, disajikan hangat.</figcaption>
+        </figure>
+      </section>
+
+      <!-- MENU -->
+      <section class="block" id="menu" aria-labelledby="menu-title">
+        <div class="sec-head">
+          <p class="over">Racikan tempo dulu</p>
+          <h2 id="menu-title">Menu Klasik Kami</h2>
+          <p>Pilihan minuman hangat khas kedai kopi tempo dulu. Untuk harga terbaru, tanyakan langsung lewat WhatsApp.</p>
+        </div>
+        <div class="menu-list">
+          <article class="menu-item">
+            <span class="num">— 01</span>
+            <h3>Kopi Hitam Klasik</h3>
+            <p>Kopi hitam pekat dengan rasa tegas khas racikan lama — pilihan utama para penikmat kopi sejati.</p>
+            <a class="btn-ask" href="https://wa.me/62818620666?text=Halo%20Kedai%20Kopi%20Pelopor%2C%20saya%20mau%20tanya%20harga%20Kopi%20Hitam%20Klasik." target="_blank" rel="noopener">Tanya Harga</a>
+          </article>
+          <article class="menu-item">
+            <span class="num">— 02</span>
+            <h3>Kopi Susu</h3>
+            <p>Perpaduan kopi dan susu yang lembut dan seimbang, manisnya pas untuk menemani sore hingga malam.</p>
+            <a class="btn-ask" href="https://wa.me/62818620666?text=Halo%20Kedai%20Kopi%20Pelopor%2C%20saya%20mau%20tanya%20harga%20Kopi%20Susu." target="_blank" rel="noopener">Tanya Harga</a>
+          </article>
+          <article class="menu-item">
+            <span class="num">— 03</span>
+            <h3>Teh &amp; Minuman Hangat</h3>
+            <p>Aneka teh dan minuman hangat lainnya untuk yang ingin rehat sejenak dari kopi.</p>
+            <a class="btn-ask" href="https://wa.me/62818620666?text=Halo%20Kedai%20Kopi%20Pelopor%2C%20saya%20mau%20tanya%20harga%20Teh%20%26%20Minuman%20Hangat." target="_blank" rel="noopener">Tanya Harga</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- GALERI -->
+      <section class="block" id="galeri" aria-labelledby="galeri-title">
+        <div class="sec-head">
+          <p class="over">Dari keseharian kami</p>
+          <h2 id="galeri-title">Suasana di Pelopor</h2>
+          <p>Foto-foto kegiatan asli dari kedai kami — live music, musisi yang tampil, dan ramainya ngopi malam di trotoar Jl. Tunjungan.</p>
+        </div>
+        <div class="gallery-shell">
+          <div class="gallery" id="galleryTrack" tabindex="0" aria-label="Galeri foto — geser ke kanan atau kiri untuk melihat foto lainnya">
+            <figure>
+              <img src="assets/live-1.jpg" alt="Band live music tampil di Kedai Kopi Pelopor, Jl. Tunjungan, Surabaya" width="576" height="576" loading="lazy" />
+              <figcaption>
+                <strong>Live Music di Tunjungan</strong>
+                <span>Live music di Kedai Kopi Pelopor, Jl. Tunjungan</span>
+                <span class="gal-meta">Foto 1 dari 6 · Panggung Kedai</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="assets/musik-1.jpg" alt="Musisi tampil live menghibur pengunjung Kedai Kopi Pelopor" width="576" height="576" loading="lazy" />
+              <figcaption>
+                <strong>Musisi yang Tampil</strong>
+                <span>Musisi yang tampil di kedai kami</span>
+                <span class="gal-meta">Foto 2 dari 6 · Live Setiap Malam</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="assets/ngopi-2.jpg" alt="Pengunjung menikmati kopi di malam hari di trotoar Jl. Tunjungan" width="576" height="576" loading="lazy" />
+              <figcaption>
+                <strong>Suasana Malam Hari</strong>
+                <span>Suasana santai pengunjung di malam hari</span>
+                <span class="gal-meta">Foto 3 dari 6 · Ngopi Malam</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="assets/live-2.jpg" alt="Suasana pertunjukan live music band di Kedai Kopi Pelopor" width="576" height="576" loading="lazy" />
+              <figcaption>
+                <strong>Band Menghibur Pengunjung</strong>
+                <span>Band tampil menghibur pengunjung</span>
+                <span class="gal-meta">Foto 4 dari 6 · Panggung Kedai</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="assets/ngopi-1.jpg" alt="Dua pengunjung duduk santai ngopi di trotoar Jl. Tunjungan pada malam hari" width="576" height="576" loading="lazy" />
+              <figcaption>
+                <strong>Ngopi di Trotoar</strong>
+                <span>Ngopi malam di trotoar Jl. Tunjungan</span>
+                <span class="gal-meta">Foto 5 dari 6 · Trotoar Tunjungan</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="assets/terbaru-1.jpg" alt="Kegiatan terbaru di Kedai Kopi Pelopor" width="576" height="576" loading="lazy" />
+              <figcaption>
+                <strong>Kegiatan Terbaru</strong>
+                <span>Kegiatan terbaru di kedai kami</span>
+                <span class="gal-meta">Foto 6 dari 6 · Keseharian Kedai</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="gallery-nav">
+            <span class="gallery-hint">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              Geser ke kanan untuk foto berikutnya — bisa di-swipe di HP
+            </span>
+            <div class="gallery-btns">
+              <button class="gal-btn" type="button" id="galPrev" aria-label="Foto sebelumnya">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button class="gal-btn" type="button" id="galNext" aria-label="Foto berikutnya">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIDEO -->
+      <section class="block" id="video" aria-labelledby="video-title">
+        <div class="sec-head">
+          <p class="over">Tonton langsung</p>
+          <h2 id="video-title">Video dari Kedai</h2>
+          <p>Cuplikan suasana asli Kedai Kopi Pelopor — dari panggung live music sampai ngopi malam di Tunjungan. Tekan putar untuk menonton.</p>
+        </div>
+        <div class="video-grid">
+          <article class="video-card">
+            <video controls preload="metadata" playsinline poster="assets/live-1.jpg">
+              <source src="assets/video-live-musik.mp4" type="video/mp4" />
+              Browser Anda tidak mendukung pemutaran video.
+            </video>
+            <div class="v-body">
+              <h3>Live Musik di Pelopor</h3>
+              <p>Band tampil langsung di kedai — musik menemani kopi sampai malam.</p>
+            </div>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline poster="assets/musik-1.jpg">
+              <source src="assets/video-suaranya-mantap.mp4" type="video/mp4" />
+              Browser Anda tidak mendukung pemutaran video.
+            </video>
+            <div class="v-body">
+              <h3>Suaranya Mantap</h3>
+              <p>Penampilan musisi kami yang selalu jadi favorit pengunjung.</p>
+            </div>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline poster="assets/ngopi-2.jpg">
+              <source src="assets/video-ngopi-malam.mp4" type="video/mp4" />
+              Browser Anda tidak mendukung pemutaran video.
+            </video>
+            <div class="v-body">
+              <h3>Ngopi Malam di Tunjungan</h3>
+              <p>Suasana ngopi malam di trotoar Jl. Tunjungan — santai sampai dini hari.</p>
+            </div>
+          </article>
+        </div>
+        <p class="video-note">Video selengkapnya ada di TikTok kami — <a href="https://www.tiktok.com/@kedaikopipelopor" target="_blank" rel="noopener">@kedaikopipelopor</a>, sudah 247 video dan terus bertambah.</p>
+      </section>
+
+      <!-- TIKTOK -->
+      <section class="block" aria-labelledby="tiktok-title" style="border-top:none; padding-top:0">
+        <div class="tiktok-band">
+          <div>
+            <p class="over">Ikuti keseharian kami</p>
+            <h2 id="tiktok-title">Pelopor di TikTok</h2>
+            <p>Live music, suasana kedai, dan momen ngopi malam kami bagikan hampir setiap hari di TikTok. Mampir dan ikuti, ya.</p>
+          </div>
+          <div>
+            <a class="btn-tiktok-light" href="https://www.tiktok.com/@kedaikopipelopor" target="_blank" rel="noopener">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              Ikuti @kedaikopipelopor
+            </a>
+            <p class="tiktok-handle">tiktok.com/@kedaikopipelopor</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISIT -->
+      <section class="block visit" id="kunjungi" aria-labelledby="visit-title">
+        <h2 id="visit-title">Mampir &amp; Ngopi</h2>
+        <p class="lead">Kami buka setiap hari dari sore hingga dini hari — waktu yang pas untuk ngopi santai di Tunjungan.</p>
+        <div class="visit-facts">
+          <div class="fact">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <div class="label">Alamat</div>
+              <div class="value">Jl. Tunjungan No.100<small>Surabaya</small></div>
+            </div>
+          </div>
+          <div class="fact">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <div>
+              <div class="label">Jam Buka</div>
+              <div class="value">16.00 – 03.00<small>Setiap hari</small></div>
+            </div>
+          </div>
+          <div class="fact">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div>
+              <div class="label">Telepon / WA</div>
+              <div class="value">0818-620-666<small>Chat &amp; pemesanan</small></div>
+            </div>
+          </div>
+        </div>
+        <a class="btn-wa big" href="https://wa.me/62818620666" target="_blank" rel="noopener">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          Hubungi via WhatsApp
+        </a>
+        <p class="wa-number">atau telepon / chat ke <a href="https://wa.me/62818620666" target="_blank" rel="noopener">0818-620-666</a></p>
+      </section>
+
+      <footer>
+        <span class="brand">Kedai Kopi Pelopor — Old time coffee</span>
+        <span class="foot-links">
+          <a href="https://www.tiktok.com/@kedaikopipelopor" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            TikTok
+          </a>
+          <a href="https://wa.me/62818620666" target="_blank" rel="noopener">WhatsApp</a>
+        </span>
+        <span>Jl. Tunjungan No.100, Surabaya · Buka setiap hari 16.00–03.00</span>
+      </footer>
+    </main>
+    <script>
+      (function () {
+        var track = document.getElementById('galleryTrack');
+        var prev = document.getElementById('galPrev');
+        var next = document.getElementById('galNext');
+        if (!track || !prev || !next) return;
+        function step(dir) {
+          var card = track.querySelector('figure');
+          var w = card ? card.getBoundingClientRect().width + 20 : 360;
+          track.scrollBy({ left: dir * w, behavior: 'smooth' });
+        }
+        prev.addEventListener('click', function () { step(-1); });
+        next.addEventListener('click', function () { step(1); });
+      })();
+    </script>
+  </body>
+</html>
